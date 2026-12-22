@@ -68,7 +68,8 @@ A novel NLP dataset and ML pipeline for detecting evasive corporate communicatio
 
 ```
 CorporateEvasionDecoder/
-├── main.tex                     # Full LaTeX report
+├── report.pdf                   # Full report
+├── main.tex                     # LaTeX source of the report
 ├── config.py                    # Centralized configuration
 ├── tickers.csv                  # 20 target companies
 ├── requirements.txt             # Python dependencies
@@ -105,7 +106,10 @@ CorporateEvasionDecoder/
 | `ticker` | Company stock ticker symbol |
 | `sector` | Industry sector |
 | `title` | Earnings call title |
+| `quarter`, `year` | Empty in this version of the dataset |
 | `publish_date` | Transcript publication date |
+| `transcript_id` | SeekingAlpha transcript ID; matches the file name in `data/raw_transcripts/` |
+| `llm_raw_output` | Raw reply of the labeling model |
 
 ---
 
@@ -126,7 +130,8 @@ CorporateEvasionDecoder/
 ```bash
 pip install -r requirements.txt
 
-# Step 1: Collect transcripts (requires SeekingAlpha RapidAPI key in config.py)
+# Step 1: Collect transcripts (requires a RapidAPI key for SeekingAlpha)
+export RAPIDAPI_KEY=your-key   # PowerShell: $env:RAPIDAPI_KEY="your-key"
 python 01_crawl_transcripts.py
 
 # Step 2: Extract Q&A pairs

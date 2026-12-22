@@ -1,6 +1,6 @@
 """
 Configuration for Corporate Evasion Decoder project.
-Update RAPIDAPI_KEY before running the crawling script.
+Set the RAPIDAPI_KEY environment variable before running the crawling script.
 """
 import os
 
